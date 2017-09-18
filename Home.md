@@ -62,7 +62,7 @@ upper: MegLaboratory
 lower: mne-python
 
 <br /><br />
-4. The data is recoded using the auditory-evoked filed paradigm. The onset of 200Hz and 1000Hz tones can be found in trigger channel 192 and 193, respectively. Let's count the number of onsets of 200Hz condition:
+4. The data is recoded using the auditory-evoked field paradigm. The onset of 200Hz and 1000Hz tones can be found in trigger channel 192 and 193, respectively. Let's count the number of onsets of 200Hz condition:
 
 ```python
 events = mne.find_events(raw_, stim_channel='STI 014')
