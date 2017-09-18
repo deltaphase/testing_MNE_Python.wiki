@@ -58,6 +58,7 @@ raw_.plot(n_channels=5)
 ![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/data_browser.png)
 
 upper: MegLaboratory
+<br />
 lower: mne-python
 
 <br /><br />
