@@ -189,3 +189,40 @@ Ready.
 
 <br /><br />
 The old file can be imported now! The measured data and signals of trigger channels are correctly imported, too.
+
+<br /><br />
+Finally, below are example scripts for how to perform basic analyses using mne-python and SQD files from my lab.
+
+
+```
+import mne
+import matplotlib.pyplot as plt
+
+kit_lay = mne.channels.layout.read_layout('KIT-TW-157.lout')
+
+confile = '/Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/aef_004-Denoise2.con'
+raw_ = mne.io.kit.read_raw_kit(input_fname = confile, stim = [192, 193], slope = '+')
+raw_.load_data()
+raw_.filter(0, 40, phase= 'zero-double')
+
+events = mne.find_events(raw_, stim_channel='STI 014') # event code: 1, 2
+reject = dict(mag=1.5e-11)
+tmin = -0.1         								# pre stimulis interval (in seconds) #
+tmax = 0.5          								# post stimulus interval #
+
+event_id = {'200Hz':1, '1kHz': 2}  
+picks = mne.pick_types(raw_.info, meg= True, stim = False)    # channels to use in epochs #
+baseline = (None, 0)                                                                # what to use as baseline comparison - here it's pre-stim interval #
+epochs = mne.Epochs(raw_, events, event_id,tmin, tmax, proj = True, picks = picks, baseline=baseline, preload = True, reject=reject)
+
+evoked1 = epochs['200Hz'].average()
+evoked2 = epochs['1kHz'].average()
+
+evoked2.plot()
+tmp = [evoked1, evoked2]
+colors = 'yellow', 'green'
+mne.viz.plot_evoked_topo(tmp, color = colors, title = 'AEF', layout = kit_lay)
+```
+![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demo_evoked_topo.png)
+
+<br /><br />
