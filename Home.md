@@ -1,4 +1,4 @@
-# Testing `read_raw_kit` using SQD files recorded at Taiwan
+# Testing `read_raw_kit`, [PR #4512](https://github.com/mne-tools/mne-python/pull/4512), using SQD files recorded at Taiwan
 
 Thanks to Christian Brodbeck, Teon Brooks, Yasuhiro Haruta, and developers of MNE-Python. After [PR #4512](https://github.com/mne-tools/mne-python/pull/4512) has been updated, SQD files recored from the MEG system in the Academia Sinica at Taiwan can be read directly using `read_raw_kit`. This report is a demonstration of my experience in using `read_raw_kit` with SQD data recorded in my lab. I aimed to check information of measured data and trigger onsets shown in mne-python and in MegLaboratory (v2.004A).
 
