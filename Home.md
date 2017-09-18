@@ -194,7 +194,7 @@ The old file can be imported now! The measured data and signals of trigger chann
 Finally, below are example scripts for how to perform basic analyses using mne-python and SQD files from my lab.
 
 
-```
+```python
 import mne
 import matplotlib.pyplot as plt
 
@@ -218,7 +218,7 @@ epochs = mne.Epochs(raw_, events, event_id,tmin, tmax, proj = True, picks = pick
 evoked1 = epochs['200Hz'].average()
 evoked2 = epochs['1kHz'].average()
 
-evoked2.plot()
+#evoked2.plot()
 tmp = [evoked1, evoked2]
 colors = 'yellow', 'green'
 mne.viz.plot_evoked_topo(tmp, color = colors, title = 'AEF', layout = kit_lay)
