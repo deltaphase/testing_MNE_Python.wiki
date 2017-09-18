@@ -41,7 +41,7 @@ print data
    4.52229376e-13]
 ```
 
-The data is shown in Tesla. Below is a snapshot showing the MEG measures at the same time at the same sensors, and the third column show the data in fT:
+The data is shown in Tesla. Below is a snapshot showing the MEG measures at the same time at the same sensors, and the third column shows the data in fT:
 
 ![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demoA_01_measuredData.png)
 
