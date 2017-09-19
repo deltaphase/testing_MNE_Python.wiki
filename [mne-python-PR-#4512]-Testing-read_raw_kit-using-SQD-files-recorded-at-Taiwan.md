@@ -224,4 +224,4 @@ Ready.
 ```
 
 <br /><br />
-The old file can be imported now. The measured data and signals of trigger channels are correctly imported, too.
+The old file can be imported now. The measured data and signals of trigger channels are correctly imported, too. In any case, working with older SQD files should be done with cautious.
