@@ -225,4 +225,4 @@ Ready.
 ```
 
 <br /><br />
-Older files can be imported now. Then, I explored the information in the older file using the approach described above. The measured data and signals of trigger channels are correctly imported. In any case, working with older SQD files should be done with cautious.
+Older files can be imported now. The next thing I did was to explore the information in older files using the approach described above. The measured data and signals of trigger channels are correctly imported. In any case, working with older SQD files should be done with cautious.
