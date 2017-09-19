@@ -77,7 +77,7 @@ Events id: [1]
  [184425      0      1]]
 ```
 
-Below is a snapshot showing onsets in channel 192 listed in MegLaboratory:
+Below is a snapshot showing onsets in channel 192 based on MegLaboratory:
 
 ![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demoA_03_triggerOnsets.png)
 
