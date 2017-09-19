@@ -166,7 +166,7 @@ mne.viz.plot_evoked_topo(tmp, color = colors, title = 'AEF', layout = kit_lay)
 <br /><br />
 ## 5. working with older SQD files
 <br />
-The MEG system at Academia Sinica was established in 2005, and there was a major upgrade during 2008-2009. Although the layout of MEG sensors are the same, the version and system ID of MegLaboratory is changed. This might be the reason why `read_raw_kit` can not import old files:
+The MEG system at Academia Sinica was established in 2005, and there was a major upgrade during 2008-2009. Although the layout of MEG sensors are the same, the version and system ID of MegLaboratory is changed. This might be the reason why `read_raw_kit` can not import older files:
 <br /><br />
 (in MegLaboratory)
 
@@ -205,7 +205,7 @@ Traceback (most recent call last):
 (see the discussion in [PR #4512](https://github.com/mne-tools/mne-python/pull/4512) about this error message)
 
 <br /><br />
-The latest version of MegLaboratory is v2.004 and it can import old SQD files. I come out with a solution: using the latest version of MegLaboratory to save a copy of the old SQD file. After that, I can use `read_raw_kit` to import the copy version of the old SQD file:
+On the other hand, the latest version of MegLaboratory is v2.004 and it can import old SQD files. I come out with a solution: using the latest version of MegLaboratory to save a copy of the older file. After that, I can use `read_raw_kit` to import the copy version of the older file:
 
 (in MegLaboratory)
 
@@ -225,4 +225,4 @@ Ready.
 ```
 
 <br /><br />
-The old file can be imported now. The measured data and signals of trigger channels are correctly imported, too. In any case, working with older SQD files should be done with cautious.
+Older files can be imported now. The measured data and signals of trigger channels are correctly imported, too. In any case, working with older SQD files should be done with cautious.
