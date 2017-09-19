@@ -202,6 +202,7 @@ Traceback (most recent call last):
 
  IOError: SQD file format V2R002 not supported.
 ```
+(see the discussion in [PR #4512](https://github.com/mne-tools/mne-python/pull/4512) about this error message)
 
 <br /><br />
 The latest version of MegLaboratory is v2.004 and it can import old SQD files. I come out with a solution: using the latest version of MegLaboratory to save a copy of the old SQD file. After that, I can use `read_raw_kit` to import the copy version of the old SQD file:
