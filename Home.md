@@ -105,7 +105,7 @@ Events id: [1]
 <br /><br />
  Now, onsets of stimuli are the same in both platforms ;)
  
- Let's look closer. At 3.5 second, there is an event onset in trigger channel 193. The measured value in channel 192 and 193 are:
+ Let's look closer. At 3.5 second, there is an event onset in trigger channel 193. The measured values in channel 192 and 193 are:
  
 (in MegLaboratory)
 
