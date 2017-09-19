@@ -164,3 +164,64 @@ mne.viz.plot_evoked_topo(tmp, color = colors, title = 'AEF', layout = kit_lay)
 ![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demo_evoked_topo.png)
 
 <br /><br />
+## 5. working with older SQD files
+<br />
+The MEG system at Academia Sinica was established in 2005, and there was a major upgrade during 2008-2009. Although the layout of MEG sensors are the same, the version and system ID of MegLaboratory is changed. This might be the reason why `read_raw_kit` can not import old files:
+
+(in MegLaboratory)
+
+![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demoC_00_info_v2002.png)
+
+<br /><br />
+
+```python
+confile = '/Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack.con'
+raw_ = mne.io.kit.read_raw_kit(input_fname = confile,
+                               stim = [192], slope = '+')
+
+Extracting SQD Parameters from /Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack.con...
+Creating Raw.info structure...
+Traceback (most recent call last):
+
+  File "<ipython-input-49-f1215174b171>", line 3, in <module>
+    stim = [192], slope = '+')
+
+  File "/Users/kevinhsu/anaconda/lib/python2.7/site-packages/mne/io/kit/kit.py", line 814, in read_raw_kit
+    preload=preload, stim_code=stim_code, verbose=verbose)
+
+  File "<string>", line 2, in __init__
+
+  File "/Users/kevinhsu/anaconda/lib/python2.7/site-packages/mne/utils.py", line 726, in verbose
+    return function(*args, **kwargs)
+
+  File "/Users/kevinhsu/anaconda/lib/python2.7/site-packages/mne/io/kit/kit.py", line 100, in __init__
+    info, kit_info = get_kit_info(input_fname)
+
+  File "/Users/kevinhsu/anaconda/lib/python2.7/site-packages/mne/io/kit/kit.py", line 546, in get_kit_info
+    (version, revision))
+
+ IOError: SQD file format V2R002 not supported.
+```
+
+<br /><br />
+The latest version of MegLaboratory is v2.004 and it can import old SQD files. I come out with a solution: using the latest version of MegLaboratory to save a copy of the old SQD file. After that, I can use `read_raw_kit` to import the copy version of the old SQD file:
+
+(in MegLaboratory)
+
+![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demoC_00_info_v2004.png)
+
+<br /><br />
+```python
+confile = '/Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack-Denoise2.con'
+raw_ = mne.io.kit.read_raw_kit(input_fname = confile, stim = [192])
+
+Extracting SQD Parameters from /Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack-Denoise2.con...
+Creating Raw.info structure...
+Setting channel info structure...
+Creating Info structure...
+Current compensation grade : 0
+Ready.
+```
+
+<br /><br />
+The old file can be imported now. The measured data and signals of trigger channels are correctly imported, too.
