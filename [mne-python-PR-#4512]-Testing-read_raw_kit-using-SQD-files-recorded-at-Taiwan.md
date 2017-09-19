@@ -214,7 +214,7 @@ On the other hand, the latest version of MegLaboratory is v2.004 and it can impo
 <br /><br />
 ```python
 confile = '/Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack-Denoise2.con'
-raw_ = mne.io.kit.read_raw_kit(input_fname = confile, stim = [192])
+raw_ = mne.io.kit.read_raw_kit(input_fname = confile, stim = [192], slope = '+')
 
 Extracting SQD Parameters from /Users/kevinhsu/Documents/D/000_toolbox/mnepython_example/civf_001-unpack-Denoise2.con...
 Creating Raw.info structure...
