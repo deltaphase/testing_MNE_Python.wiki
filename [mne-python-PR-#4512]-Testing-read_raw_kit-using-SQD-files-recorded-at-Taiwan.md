@@ -166,7 +166,7 @@ mne.viz.plot_evoked_topo(tmp, color = colors, title = 'AEF', layout = kit_lay)
 <br /><br />
 ## 5. working with older SQD files
 <br />
-The MEG system at Academia Sinica was established in 2005, and there was a major upgrade during 2008-2009. Although the layout of MEG sensors are the same, the version and system ID of MegLaboratory is changed. This might be the reason why `read_raw_kit` can not import older files:
+The MEG system at Academia Sinica was established in 2005, and there was a major upgrade during 2008-2009. The layout of MEG sensors are the same. However, some information of MegLaboratory was changed in the upgrade, such as version (v2.002 >> v2.004) and system ID (260 >> 261). This might be the reason why `read_raw_kit` can not import older files:
 <br /><br />
 (in MegLaboratory)
 
