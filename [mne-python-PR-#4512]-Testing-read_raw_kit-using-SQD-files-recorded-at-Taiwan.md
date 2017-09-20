@@ -82,7 +82,7 @@ Below is a snapshot showing onsets in channel 192 based on MegLaboratory:
 ![](https://raw.githubusercontent.com/deltaphase/testing_MNE_Python/master/pic/demoA_03_triggerOnsets.png)
 
 <br /><br />
-Onsets of 200Hz tones are 6s381ms, 8s791ms, 10s949ms, etc. The value of onests found by mne-python seems to be later than that by MegLaboratory. Maybe it is because that the default setting of `read_raw_kit` is to identify the offset of signals in trigger channels. Therefore, I add a parameter, slope, while importing CON file:
+Onsets of 200Hz tones are 6s381ms, 8s791ms, 10s949ms, etc. The value of onests found by mne-python seems to be later than that by MegLaboratory. Maybe it is because that the default setting in `read_raw_kit` is to identify the offset of signals in trigger channels. Therefore, I add a parameter, slope, while importing CON file:
 
 ```python
 raw_ = mne.io.kit.read_raw_kit(input_fname = confile, stim = [192], slope = '+')
