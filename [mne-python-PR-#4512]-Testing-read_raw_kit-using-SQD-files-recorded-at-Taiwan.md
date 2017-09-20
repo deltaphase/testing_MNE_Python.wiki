@@ -129,7 +129,7 @@ Additionally, `read_raw_kit` imports signals of each channel/sensor. I like the 
 
 
 <br /><br />
-Finally, below are example scripts for performing basic analyses using mne-python and SQD files from my lab.
+Finally, below are example scripts for performing basic analyses using mne-python and SQD files recorded in my lab.
 
 
 ```python
